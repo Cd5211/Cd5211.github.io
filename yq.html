@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        gray: {
+                            100: '#F2F3F5',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#1D2129',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .form-label {
+                @apply block text-sm font-medium text-gray-500 mb-1 flex items-center gap-1;
+            }
+            .form-required {
+                @apply text-danger text-xs;
+            }
+            .form-input {
+                @apply w-full rounded border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all;
+            }
+            .form-select {
+                @apply w-full rounded border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all bg-white;
+            }
+            .form-textarea {
+                @apply w-full rounded border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all min-h-[80px] resize-y;
+            }
+            .form-group {
+                @apply mb-6 border border-gray-100 rounded-lg overflow-hidden bg-white shadow-sm;
+            }
+            .form-group-header {
+                @apply px-6 py-4 flex items-center justify-between cursor-pointer bg-gray-50 hover:bg-gray-100 transition-all;
+            }
+            .form-group-body {
+                @apply px-6 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+            }
+            .upload-preview {
+                @apply w-full h-24 border border-dashed border-gray-200 rounded flex items-center justify-center gap-2 text-gray-400 hover:border-primary hover:text-primary transition-all cursor-pointer;
+            }
+            .checkbox-item {
+                @apply flex items-center gap-2 py-1 px-2 rounded hover:bg-gray-100 cursor-pointer;
+            }
+            .tooltip {
+                @apply invisible absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-600 text-white text-xs px-2 py-1 rounded whitespace-nowrap z-10;
+            }
+            .tooltip-trigger:hover .tooltip {
+                @apply visible;
+            }
+            .business-upload-section {
+                @apply col-span-1 md:col-span-2 lg:col-span-3 mt-4 pt-4 border-t border-gray-100;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-600">
+  
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-6">
+   
+
+        <form id="supplierForm" class="space-y-6">
+            <!-- 核心必填信息组【默认展开】 -->
+            <div class="form-group">
+                <div class="form-group-header">
+                    <h3 class="font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-star text-warning"></i>
+                        核心必填信息
+                    </h3>
+                    <i class="fa-solid fa-chevron-up text-gray-400 group-toggle-icon"></i>
+                </div>
+                <div class="form-group-body">
+                    <!-- 供应商名称 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            供应商名称
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">需与营业执照一致，系统校验唯一性</span>
+                            </span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="请输入供应商全称">
+                    </div>
+
+                    <!-- 供应商简称 -->
+                    <div>
+                        <label class="form-label">
+                            供应商简称
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">系统内快速识别用简称</span>
+                            </span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="请输入供应商简称">
+                    </div>
+
+                    <!-- 供应商归属类型 -->
+                    <div>
+                        <label class="form-label">
+                            供应商归属类型
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择归属类型</option>
+                            <option value="0">外部单位</option>
+                            <option value="1">内部单位</option>
+                        </select>
+                    </div>
+
+                    <!-- 供应商交易类型 -->
+                    <div>
+                        <label class="form-label">
+                            供应商交易类型
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择交易类型</option>
+                            <option value="采购">采购</option>
+                            <option value="服务">服务</option>
+                        </select>
+                    </div>
+
+                    <!-- 外付类型 -->
+                    <div>
+                        <label class="form-label">
+                            外付类型
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择外付类型</option>
+                            <option value="分包">分包</option>
+                            <option value="分成">分成</option>
+                            <option value="佣金">佣金</option>
+                            <option value="采购">采购</option>
+                        </select>
+                    </div>
+
+                    <!-- 供应商业务类型（复选） -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            供应商业务类型
+                            <span class="form-required">*</span>
+                        </label>
+                        <div class="flex flex-wrap gap-3 p-2 border border-gray-200 rounded">
+                            <div class="checkbox-item" data-type="service">
+                                <input type="checkbox" id="type1" value="服务提供商">
+                                <label for="type1">服务提供商</label>
+                            </div>
+                            <div class="checkbox-item" data-type="subcontract">
+                                <input type="checkbox" id="type2" value="分包方">
+                                <label for="type2">分包方</label>
+                            </div>
+                            <div class="checkbox-item" data-type="material">
+                                <input type="checkbox" id="type3" value="物资供应商">
+                                <label for="type3">物资供应商</label>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">可多选，勾选后将显示对应类型的专属文件上传入口</p>
+                    </div>
+
+                    <!-- 供应商合格评定信息 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            供应商合格评定信息
+                            <span class="form-required">*</span>
+                        </label>
+                        <textarea class="form-textarea" required placeholder="填写供应商资质合格评定的相关说明或结果"></textarea>
+                    </div>
+
+                    <!-- 评定文件上传 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            评定文件
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">支持PDF、图片格式，上传资质合格证明文件</span>
+                            </span>
+                        </label>
+                        <div class="upload-preview" id="commonUpload">
+                            <i class="fa-solid fa-cloud-upload text-xl"></i>
+                            <span>点击上传评定文件</span>
+                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        <div class="mt-3 hidden" id="commonPreview"></div>
+                    </div>
+
+                    <!-- 业务类型专属上传区【默认隐藏】 -->
+                    <!-- 服务提供商专属上传 -->
+                    <div class="business-upload-section hidden" id="serviceUploadArea">
+                        <label class="form-label">
+                            服务提供商专属文件
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">上传服务能力证明、服务保障材料、特殊行业资质</span>
+                            </span>
+                        </label>
+                        <div class="upload-preview" id="serviceUpload">
+                            <i class="fa-solid fa-cloud-upload text-xl"></i>
+                            <span>点击上传服务相关资质文件</span>
+                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        <div class="mt-3 hidden" id="servicePreview"></div>
+                    </div>
+
+                    <!-- 分包方专属上传 -->
+                    <div class="business-upload-section hidden" id="subcontractUploadArea">
+                        <label class="form-label">
+                            分包方专属文件
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">上传分包资质证明、履约能力证明</span>
+                            </span>
+                        </label>
+                        <div class="upload-preview" id="subcontractUpload">
+                            <i class="fa-solid fa-cloud-upload text-xl"></i>
+                            <span>点击上传分包相关资质文件</span>
+                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        <div class="mt-3 hidden" id="subcontractPreview"></div>
+                    </div>
+
+                    <!-- 物资供应商专属上传 -->
+                    <div class="business-upload-section hidden" id="materialUploadArea">
+                        <label class="form-label">
+                            物资供应商专属文件
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">上传产品质量证明、供应能力证明、售后保障材料</span>
+                            </span>
+                        </label>
+                        <div class="upload-preview" id="materialUpload">
+                            <i class="fa-solid fa-cloud-upload text-xl"></i>
+                            <span>点击上传物资相关资质文件</span>
+                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        <div class="mt-3 hidden" id="materialPreview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 资质信息组【默认展开】 -->
+            <div class="form-group">
+                <div class="form-group-header">
+                    <h3 class="font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-id-card text-primary"></i>
+                        资质信息
+                    </h3>
+                    <i class="fa-solid fa-chevron-up text-gray-400 group-toggle-icon"></i>
+                </div>
+                <div class="form-group-body">
+                    <!-- 信用代码类型 -->
+                    <div>
+                        <label class="form-label">
+                            信用代码类型
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择代码类型</option>
+                            <option value="01">统一社会信用代码</option>
+                            <option value="02">公民身份证代码</option>
+                            <option value="09">其他</option>
+                            <option value="10">护照</option>
+                            <option value="04">对白编码</option>
+                            <option value="08">系统生成代码</option>
+                        </select>
+                    </div>
+
+                    <!-- 信用代码 -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label class="form-label">
+                            信用代码
+                            <span class="form-required">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">统一社会信用代码为18位，系统校验格式合法性</span>
+                            </span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="请输入对应类型的信用代码">
+                    </div>
+
+                    <!-- 法定代表人 -->
+                    <div>
+                        <label class="form-label">
+                            法定代表人
+                            <span class="form-required">*</span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="请输入法定代表人姓名">
+                    </div>
+
+                    <!-- 注册资本 -->
+                    <div>
+                        <label class="form-label">
+                            注册资本（万元）
+                            <span class="form-required">*</span>
+                        </label>
+                        <input type="number" class="form-input" required placeholder="请输入注册资本金额">
+                    </div>
+
+                    <!-- 注册币种 -->
+                    <div>
+                        <label class="form-label">
+                            注册币种
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择币种</option>
+                            <option value="人民币">人民币</option>
+                            <option value="美元">美元</option>
+                            <option value="欧元">欧元</option>
+                            <option value="港币">港币</option>
+                        </select>
+                    </div>
+
+                    <!-- 注册成立单位 -->
+                    <div>
+                        <label class="form-label">
+                            注册成立单位
+                            <span class="form-required">*</span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="填写批准成立的主管单位">
+                    </div>
+
+                    <!-- 供应商分类 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            供应商分类
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择供应商分类</option>
+                            <option value="中央企业">中央企业</option>
+                            <option value="地方国企">地方国企</option>
+                            <option value="中央部委">中央部委</option>
+                            <option value="地方政府">地方政府</option>
+                            <option value="民营企业">民营企业</option>
+                            <option value="事业单位">事业单位</option>
+                            <option value="个体工商户">个体工商户</option>
+                            <option value="公共组织">公共组织</option>
+                            <option value="外资企业">外资企业</option>
+                            <option value="个人客商">个人客商</option>
+                            <option value="虚拟客商">虚拟客商</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 地址与地域信息组【默认展开】 -->
+            <div class="form-group">
+                <div class="form-group-header">
+                    <h3 class="font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-map-marker-alt text-blue-500"></i>
+                        地址与地域信息
+                    </h3>
+                    <i class="fa-solid fa-chevron-up text-gray-400 group-toggle-icon"></i>
+                </div>
+                <div class="form-group-body">
+                    <!-- 国别 -->
+                    <div>
+                        <label class="form-label">
+                            国别
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" id="countrySelect" required>
+                            <option value="">请选择国别</option>
+                            <option value="中国">中国</option>
+                            <option value="美国">美国</option>
+                            <option value="日本">日本</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+
+                    <!-- 国家/地区 -->
+                    <div>
+                        <label class="form-label">
+                            国家/地区
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" id="regionSelect" required>
+                            <option value="">请先选择国别</option>
+                        </select>
+                    </div>
+
+                    <!-- 时区 -->
+                    <div>
+                        <label class="form-label">
+                            时区
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择时区</option>
+                            <option value="UTC+8">UTC+8 (中国标准时间)</option>
+                            <option value="UTC+7">UTC+7</option>
+                            <option value="UTC+9">UTC+9</option>
+                            <option value="UTC-5">UTC-5 (美国东部时间)</option>
+                        </select>
+                    </div>
+
+                    <!-- 主要业务语言 -->
+                    <div>
+                        <label class="form-label">
+                            主要业务语言
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择语言</option>
+                            <option value="中文">中文</option>
+                            <option value="英文">英文</option>
+                            <option value="日文">日文</option>
+                            <option value="多语言">多语言</option>
+                        </select>
+                    </div>
+
+                    <!-- 省、直辖市 -->
+                    <div>
+                        <label class="form-label">
+                            省、直辖市
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" id="provinceSelect" required>
+                            <option value="">请选择省份</option>
+                            <option value="北京市">北京市</option>
+                            <option value="上海市">上海市</option>
+                            <option value="广东省">广东省</option>
+                            <option value="江苏省">江苏省</option>
+                        </select>
+                    </div>
+
+                    <!-- 市（省级） -->
+                    <div>
+                        <label class="form-label">
+                            市（省级）
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" id="citySelect" required>
+                            <option value="">请先选择省份</option>
+                        </select>
+                    </div>
+
+                    <!-- 县/区 -->
+                    <div>
+                        <label class="form-label">
+                            县/直辖市区/市（省级）区
+                            <span class="form-required">*</span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="请输入县/区名称">
+                    </div>
+
+                    <!-- 注册地址 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            注册地址
+                            <span class="form-required">*</span>
+                        </label>
+                        <input type="text" class="form-input" required placeholder="请输入营业执照上的注册地址">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 扩展信息组【默认折叠】 -->
+            <div class="form-group">
+                <div class="form-group-header">
+                    <h3 class="font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-expand text-gray-500"></i>
+                        扩展信息
+                    </h3>
+                    <i class="fa-solid fa-chevron-down text-gray-400 group-toggle-icon"></i>
+                </div>
+                <div class="form-group-body hidden">
+                    <!-- 供应商名称（英文） -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3" id="enNameWrapper">
+                        <label class="form-label">
+                            供应商名称（英文）
+                            <span class="form-required hidden" id="enNameRequired">*</span>
+                            <span class="tooltip-trigger inline-block">
+                                <i class="fa-solid fa-question-circle text-xs"></i>
+                                <span class="tooltip">供应商类型包含服务商时必填</span>
+                            </span>
+                        </label>
+                        <input type="text" class="form-input" placeholder="请输入供应商英文名称">
+                    </div>
+
+                    <!-- 注册地址（英文） -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            注册地址（英文）
+                        </label>
+                        <input type="text" class="form-input" placeholder="注册地址的英文翻译，用于涉外业务">
+                    </div>
+
+                    <!-- 公司网址 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            公司网址
+                        </label>
+                        <input type="url" class="form-input" placeholder="请输入官方网站地址">
+                    </div>
+
+                    <!-- 经营范围 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            经营范围
+                            <span class="form-required">*</span>
+                        </label>
+                        <textarea class="form-textarea" required placeholder="填写营业执照上的经营范围"></textarea>
+                    </div>
+
+                    <!-- 经营范围（英文） -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <label class="form-label">
+                            经营范围（英文）
+                        </label>
+                        <textarea class="form-textarea" placeholder="经营范围的英文翻译，用于涉外业务"></textarea>
+                    </div>
+
+                    <!-- 成立时间 -->
+                    <div>
+                        <label class="form-label">
+                            成立时间
+                            <span class="form-required">*</span>
+                        </label>
+                        <input type="date" class="form-input" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 风险信息组【默认折叠】 -->
+            <div class="form-group">
+                <div class="form-group-header">
+                    <h3 class="font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-warning"></i>
+                        风险信息
+                    </h3>
+                    <i class="fa-solid fa-chevron-down text-gray-400 group-toggle-icon"></i>
+                </div>
+                <div class="form-group-body hidden">
+                    <!-- 风险等级 -->
+                    <div>
+                        <label class="form-label">
+                            风险等级
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" required>
+                            <option value="">请选择风险等级</option>
+                            <option value="0">0 无风险</option>
+                            <option value="1">1 低风险</option>
+                            <option value="2">2 中风险</option>
+                            <option value="3">3 高风险</option>
+                        </select>
+                    </div>
+
+                    <!-- 风险程度 -->
+                    <div>
+                        <label class="form-label">
+                            风险程度
+                            <span class="form-required">*</span>
+                        </label>
+                        <select class="form-select" id="riskDegreeSelect" required>
+                            <option value="">请选择风险程度</option>
+                            <option value="0">0 待禁用</option>
+                            <option value="2">2 已禁用</option>
+                        </select>
+                    </div>
+
+                    <!-- 禁用说明 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3" id="disableReasonWrapper">
+                        <label class="form-label">
+                            禁用说明
+                            <span class="form-required hidden" id="disableReasonRequired">*</span>
+                        </label>
+                        <textarea class="form-textarea" placeholder="风险程度为已禁用时必填"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 表单操作区 -->
+            <div class="flex justify-end gap-4 pt-4 border-t border-gray-100">
+                <button type="reset" class="bg-white border border-gray-200 px-6 py-2 rounded hover:bg-gray-50 transition-all text-sm">
+                    重置
+                </button>
+                <button type="button" class="bg-gray-100 px-6 py-2 rounded hover:bg-gray-200 transition-all text-sm">
+                    保存草稿
+                </button>
+                <button type="submit" class="bg-primary text-white px-6 py-2 rounded hover:bg-primary/90 transition-all text-sm">
+                    提交审批
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-4 mt-6">
+        <div class="container mx-auto px-4 text-center text-sm text-gray-400">
+            © 2026 杨倩 - 版权所有
+        </div>
+    </footer>
+
+    <script>
+        // 1. 分组折叠/展开逻辑
+        document.querySelectorAll('.form-group-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const body = header.nextElementSibling;
+                const icon = header.querySelector('.group-toggle-icon');
+                body.classList.toggle('hidden');
+                icon.classList.toggle('fa-chevron-up');
+                icon.classList.toggle('fa-chevron-down');
+            });
+        });
+
+        // 2. 业务类型复选联动专属上传区
+        const businessTypeCheckboxes = document.querySelectorAll('.checkbox-item input');
+        businessTypeCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const type = checkbox.closest('.checkbox-item').dataset.type;
+                const uploadArea = document.getElementById(`${type}UploadArea`);
+                if (checkbox.checked) {
+                    uploadArea.classList.remove('hidden');
+                    // 服务商类型勾选时，英文名称必填
+                    if (type === 'service') {
+                        document.getElementById('enNameRequired').classList.remove('hidden');
+                        document.querySelector('#enNameWrapper input').required = true;
+                    }
+                } else {
+                    uploadArea.classList.add('hidden');
+                    // 服务商类型取消勾选时，英文名称非必填
+                    if (type === 'service') {
+                        document.getElementById('enNameRequired').classList.add('hidden');
+                        document.querySelector('#enNameWrapper input').required = false;
+                    }
+                }
+            });
+        });
+
+        // 3. 国别联动地区
+        const countrySelect = document.getElementById('countrySelect');
+        const regionSelect = document.getElementById('regionSelect');
+        countrySelect.addEventListener('change', () => {
+            regionSelect.innerHTML = '';
+            if (countrySelect.value === '中国') {
+                regionSelect.innerHTML = `
+                    <option value="">请选择地区</option>
+                    <option value="中国大陆">中国大陆</option>
+                    <option value="香港">香港</option>
+                    <option value="澳门">澳门</option>
+                    <option value="台湾">台湾</option>
+                `;
+            } else if (countrySelect.value === '美国') {
+                regionSelect.innerHTML = `
+                    <option value="">请选择地区</option>
+                    <option value="加利福尼亚州">加利福尼亚州</option>
+                    <option value="纽约州">纽约州</option>
+                `;
+            } else {
+                regionSelect.innerHTML = `<option value="">请选择地区</option>`;
+            }
+        });
+
+        // 4. 省份联动城市
+        const provinceSelect = document.getElementById('provinceSelect');
+        const citySelect = document.getElementById('citySelect');
+        provinceSelect.addEventListener('change', () => {
+            citySelect.innerHTML = '';
+            if (provinceSelect.value === '北京市') {
+                citySelect.innerHTML = `
+                    <option value="">请选择城区</option>
+                    <option value="东城区">东城区</option>
+                    <option value="西城区">西城区</option>
+                `;
+            } else if (provinceSelect.value === '广东省') {
+                citySelect.innerHTML = `
+                    <option value="">请选择城市</option>
+                    <option value="广州市">广州市</option>
+                    <option value="深圳市">深圳市</option>
+                `;
+            } else {
+                citySelect.innerHTML = `<option value="">请选择城市</option>`;
+            }
+        });
+
+        // 5. 风险程度联动禁用说明
+        const riskDegreeSelect = document.getElementById('riskDegreeSelect');
+        riskDegreeSelect.addEventListener('change', () => {
+            if (riskDegreeSelect.value === '2') {
+                document.getElementById('disableReasonRequired').classList.remove('hidden');
+                document.querySelector('#disableReasonWrapper textarea').required = true;
+            } else {
+                document.getElementById('disableReasonRequired').classList.add('hidden');
+                document.querySelector('#disableReasonWrapper textarea').required = false;
+            }
+        });
+
+        // 6. 文件上传预览通用逻辑
+        function initUpload(uploadAreaId, previewId) {
+            const uploadArea = document.getElementById(uploadAreaId);
+            const fileInput = uploadArea.querySelector('input[type="file"]');
+            const preview = document.getElementById(previewId);
+            uploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                preview.classList.remove('hidden');
+                preview.innerHTML = `
+                    <div class="flex items-center gap-3 p-3 border border-gray-200 rounded">
+                        <i class="fa-solid fa-file-${file.type.includes('pdf') ? 'pdf text-danger' : 'image text-primary'} text-xl"></i>
+                        <div class="flex-1">
+                            <div class="text-sm font-medium">${file.name}</div>
+                            <div class="text-xs text-gray-400">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                        </div>
+                        <button class="text-gray-400 hover:text-danger" onclick="this.parentElement.parentElement.classList.add('hidden');fileInput.value=''">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+        }
+        initUpload('commonUpload', 'commonPreview');
+        initUpload('serviceUpload', 'servicePreview');
+        initUpload('subcontractUpload', 'subcontractPreview');
+        initUpload('materialUpload', 'materialPreview');
+
+        // 7. 表单提交验证
+        document.getElementById('supplierForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // 验证至少勾选一个业务类型
+            const checkedType = document.querySelectorAll('.checkbox-item input:checked').length;
+            if (checkedType === 0) {
+                alert('请至少选择一种供应商业务类型！');
+                return;
+            }
+            alert('供应商信息录入成功，已提交审批！');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
